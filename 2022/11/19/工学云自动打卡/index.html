@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    <meta name="author" content="XuanRan">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://blog.xuanran.cc/2022/11/19/工学云自动打卡/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="https://pictures.xuanran.cc/i/2022/12/11/7b36006b0fac7.jpg" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://pictures.xuanran.cc/i/2022/12/11/7b36006b0fac7.jpg">
+    <meta name="theme-color" content="#A31F34">
+    <link rel="shortcut icon" href="https://pictures.xuanran.cc/i/2022/12/11/7b36006b0fac7.jpg">
+    <!--- Page Info-->
+    
+    <title>
+        
+            工学云自动打卡 | XuanRan&#39;s Blog
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"blog.xuanran.cc","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#A31F34","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":false,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":false,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"http://pictures.xuanran.cc/i/2022/12/13/48e4f08b60b46.jpg","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"Transform the World through Wisdom","subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/XuanRanDev","instagram":null,"zhihu":null,"twitter":null,"email":"XuanRan0808@gmail.com"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1"}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"书签":{"path":"/bookmarks","icon":"fa-regular fa-bookmark"},"About":{"icon":"fa-regular fa-user","submenus":{"Github":"https://github.com/XuanRanDev","CodeBook":"https://codebook.xuanran.cc"}}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":{"Tags":{"path":"/tags","icon":"fa-regular fa-tags"},"Categories":{"path":"/categories","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2018/6/16 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                XuanRan&#39;s Blog
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives"
+                                        >
+                                    <i class="fa-regular fa-archive fa-fw"></i>
+                                    归档
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/bookmarks"
+                                        >
+                                    <i class="fa-regular fa-bookmark fa-fw"></i>
+                                    书签
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://github.com/XuanRanDev">
+                                                    GITHUB
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://codebook.xuanran.cc">
+                                                    CODEBOOK
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives"
+                        >
+                            <span>
+                                归档
+                            </span>
+                            
+                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/bookmarks"
+                        >
+                            <span>
+                                书签
+                            </span>
+                            
+                                <i class="fa-regular fa-bookmark fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-About"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-About">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://github.com/XuanRanDev">GITHUB</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://codebook.xuanran.cc">CODEBOOK</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/tags"
+                        >
+                            <span>Tags</span>
+                            <i class="fa-regular fa-tags fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/categories"
+                        >
+                            <span>Categories</span>
+                            <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">2</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">7</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			
+			
+			<img src="https://tc.xuanran.cc/2022/11/20/bd6d2176a735b.jpg" alt="工学云自动打卡" class="w-full h-60 sm:h-72 md:h-80 object-cover sm:rounded-t-large dark:brightness-75" />
+			
+			<div class="w-full flex items-center absolute bottom-0 justify-start">
+				<h1 class="article-title-cover text-center mx-6 my-6 text-second-text-color bg-background-color-transparent px-4 py-3 text-3xl sm:text-4xl md:text-5xl font-semibold backdrop-blur-lg rounded-xl border border-border-color ">工学云自动打卡</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="https://pictures.xuanran.cc/i/2022/12/11/7b36006b0fac7.jpg">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">XuanRan</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv1</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2022-11-20 01:20</span>
+        <span class="mobile">2022-11-20 01:20</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2025-11-07 19:23:24</span>
+            <span class="mobile">2025-11-07 19:23:24</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
+
+    
+    
+
+    
+    
+    
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<div align="center">
+<h1 align="center">
+Auto-GongXueYun
+</h1>
+<p align="center">
+🥰工学云自动打卡解决方案🥰
+</p>
+<p align="center">
+支持多用户、自定义位置信息、保持登录状态、每日打卡检查
+</br>
+打卡位置浮动、自定义UA、微信消息推送、自动填写周报（TODO）
+</br>
+</p>
+</br>
+<a class="link"  target="_blank"  href="https://www.bilibili.com/video/BV1VP4y117w8/?spm_id_from=333.999.0.0&vd_source=23b414916f0ead82eaa42a85d58614c8" >视频教程<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>
+</div>
+</br>
+
+<blockquote>
+<p>XuanRan版权所有：</p>
+<p>邮箱：<a class="link"   href="mailto:&#x58;&#x75;&#97;&#x6e;&#82;&#97;&#x6e;&#68;&#x65;&#118;&#x40;&#113;&#x71;&#x2e;&#x63;&#x6f;&#109;" >XuanRanDev@qq.com<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p>如果此项目侵犯您的合法权益，可通过邮件联系我下架此项目。</p>
+<ul>
+<li><a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-ShiXiBeiAn" >https://github.com/XuanRanDev/Auto-ShiXiBeiAn<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-ZhiXiaoJiaYuan" >https://github.com/XuanRanDev/Auto-ZhiXiaoJiaYuan<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-ZhiXiaoJiaYuan-SCF" >https://github.com/XuanRanDev/Auto-ZhiXiaoJiaYuan-SCF<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-GongXueYun" >https://github.com/XuanRanDev/Auto-GongXueYun<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-GongXueYun-2" >https://github.com/XuanRanDev/Auto-GongXueYun-2<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+</ul>
+<p>等项目，均采用GPL2.0开源协议开源，目的在于使更多人学习计算机网络和安全，根据GPL2.0协议，开发者不对软件的适用性或功能做出任何保证。</p>
+<p>为了整个社区的良性发展，我们强烈建议学习人员做到以下几点：</p>
+<p>所有的赞助均为支持开发，供于更多人学习测试与交流，<strong>我们不鼓励、不赞成、不支持任何人，使用任何违规方式完成实习和打卡任务。</strong></p>
+<p>同时，鉴于项目的特殊性，开发者可能在任何时间<strong>停止更新</strong>或<strong>删除项目</strong>。</p>
+</blockquote>
+<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p><strong>1、请务必认真阅读此文档后继续！</strong></p>
+<p><strong>2、本项目开源&amp;免费，所有开发均仅限于学习交流，禁止用于任何商业用途。</strong></p>
+<p><strong>3、本项目开源地址为：<a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-GongXueYun" >https://github.com/XuanRanDev/Auto-GongXueYun<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></strong></p>
+<p><strong>4、如基于或参考此项目进行二次开发，请注明原作者并使用GPL2.0许可证开源</strong></p>
+</br>
+
+
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ul>
+<li><a href="#%E5%89%8D%E8%A8%80">前言</a></li>
+<li><a href="#%E4%BD%BF%E7%94%A8%E9%97%A8%E6%A7%9B">使用门槛</a></li>
+<li><a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">使用方法</a><ul>
+<li><a href="#github-actions">Github Actions</a></li>
+<li><a href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%83%A8%E7%BD%B2">使用自己的服务器部署</a></li>
+</ul>
+</li>
+<li><a href="#%E5%90%AF%E7%94%A8%E4%BF%9D%E6%8C%81%E7%99%BB%E5%BD%95">启用保持登录</a></li>
+<li><a href="#%E5%90%AF%E7%94%A8%E6%AF%8F%E6%97%A5%E6%89%93%E5%8D%A1%E6%A3%80%E6%9F%A5">启用每日打卡检查</a></li>
+<li><a href="#%E5%90%AF%E7%94%A8%E6%89%93%E5%8D%A1%E4%BD%8D%E7%BD%AE%E6%B5%AE%E5%8A%A8">启用打卡位置浮动</a></li>
+<li><a href="#%E4%BF%AE%E6%94%B9%E8%87%AA%E5%8A%A8%E6%89%93%E5%8D%A1%E6%97%B6%E9%97%B4">修改自动打卡时间🎯</a></li>
+<li><a href="#%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81">赞助支持</a></li>
+<li><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a><ul>
+<li><a href="#%E6%89%93%E5%8D%A1%E5%A4%B1%E8%B4%A5">打卡失败</a></li>
+<li><a href="#%E5%A2%9E%E5%8A%A0%E6%89%93%E5%8D%A1%E6%A3%80%E6%9F%A5%E8%BF%90%E8%A1%8C%E6%AC%A1%E6%95%B0">增加打卡检查运行次数</a></li>
+<li><a href="#%E4%B8%8A%E7%8F%AD%E5%8F%8A%E4%B8%8B%E7%8F%AD%E5%8D%A1%E5%88%A4%E6%96%AD%E9%80%BB%E8%BE%91">上班及下班卡判断逻辑</a></li>
+<li><a href="#%E6%9A%82%E5%81%9C%E8%87%AA%E5%8A%A8%E6%89%93%E5%8D%A1">暂停自动打卡</a></li>
+<li><a href="#%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6">修改配置文件</a></li>
+<li><a href="#%E4%BF%9D%E6%8C%81%E6%9C%80%E6%96%B0%E4%BB%A3%E7%A0%81">保持最新代码</a></li>
+</ul>
+</li>
+</ul>
+</br>
+</br>
+
+
+<h2 id="使用门槛"><a href="#使用门槛" class="headerlink" title="使用门槛"></a>使用门槛</h2><p>帮我点一下源码地址右上角的星星，另外你电脑最好有魔法，如果你没有魔法Github的网站是经常打不开的（如果你能当我没说</p>
+<p>2023年2月28日补充：<br>我个人时间也是有限的，教程已经写的很详细了，遇到问题请自行解决，如果需要我协助解决，仅限赞助过的协助（不在于金额多少，只是想避免那些只想白嫖，甚至前脚加我解决问题，后脚就在朋友圈发：“代打卡，价格美丽”的），赞助时请在备注里备注好你的微信昵称或微信号，然后向XuanRan_Dev这个微信号发送好友请求。</p>
+<p>2023年6月18日补充：<br>此处已经说的很明白了，如果你直接发送好友申请是不会通过的，别白费力气了。</p>
+<p></br></br></p>
+<h2 id="使用方法"><a href="#使用方法" class="headerlink" title="使用方法"></a>使用方法</h2><h3 id="Github-Actions"><a href="#Github-Actions" class="headerlink" title="Github Actions"></a>Github Actions</h3><p>推荐指数：⭐⭐⭐⭐⭐</p>
+<p>优点：适合没有自己服务器的人使用。</p>
+<p>缺点：</p>
+<p>1、每日打卡时间无法保证十分准时，拥有10-30分钟的误差。</p>
+<p>2、Action在某些情况下可能会连接工学云服务器超时造成打卡失败(已加入每日打卡检查，当未打卡时会补签)。</p>
+</br>
+
+<p>1.点击Star后Fork本仓库🤪</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/1932d085c97c2.png"
+                      alt="1.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/c6e9abebb113c.png"
+                      alt="2.png"
+                ><br></br><br>2.准备配置文件🤔</p>
+<p>如果想同时打卡多个用户,请再添加一个数据体就好了(<a class="link"   target="_blank" rel="noopener" href="https://github.com/XuanRanDev/Auto-GongXueYun/wiki" >如果还不理解点我<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>)</p>
+<p><strong>注意：配置文件模板下方有配置含义，请务必参照配置含义填写</strong></p>
+<div class="code-container" data-rel="Json"><figure class="iseeu highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">[</span></span><br><span class="line">  <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;enable&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;phone&quot;</span><span class="punctuation">:</span> <span class="string">&quot;17666666666&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;password&quot;</span><span class="punctuation">:</span> <span class="string">&quot;1111111111&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;keepLogin&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;token&quot;</span><span class="punctuation">:</span> <span class="string">&quot;如果keepLogin为false就不填&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;userId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;如果keepLogin为false就不填&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;planId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;如果keepLogin为false就不填&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;randomLocation&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;user-agent&quot;</span><span class="punctuation">:</span> <span class="string">&quot;null&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;signCheck&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;country&quot;</span><span class="punctuation">:</span> <span class="string">&quot;中国&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;province&quot;</span><span class="punctuation">:</span> <span class="string">&quot;河南省&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;city&quot;</span><span class="punctuation">:</span> <span class="string">&quot;洛阳市&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;area&quot;</span><span class="punctuation">:</span> <span class="string">&quot;新安县&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;desc&quot;</span><span class="punctuation">:</span> <span class="string">&quot;打卡备注&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;android&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;address&quot;</span><span class="punctuation">:</span> <span class="string">&quot;你的详细地址&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;longitude&quot;</span><span class="punctuation">:</span> <span class="string">&quot;101.987848&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;latitude&quot;</span><span class="punctuation">:</span> <span class="string">&quot;33.100038&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;pushKey&quot;</span><span class="punctuation">:</span> <span class="string">&quot;dhsajifysfsafsdfdsxxxxxx&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">]</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+
+<p>其配置含义如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>enable</td>
+<td>是否启用该用户的打卡（true或false)</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>手机号</td>
+</tr>
+<tr>
+<td>password</td>
+<td>密码</td>
+</tr>
+<tr>
+<td>keepLogin</td>
+<td>是否启用保持登录，启用后程序每次打卡将不再重新登录，避免挤掉手机工学云的登录，启用后请通过抓包工学云获取你的token、userId、planId然后填写在下方</td>
+</tr>
+<tr>
+<td>token</td>
+<td>如果keepLogin启用，则在此填写你的token</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>如果keepLogin启用，则在此填写你的userId</td>
+</tr>
+<tr>
+<td>planId</td>
+<td>如果keepLogin启用，则在此填写你的planId</td>
+</tr>
+<tr>
+<td>randomLocation</td>
+<td>是否启用打卡位置浮动，启用后每次打卡会在原有位置基础上进行位置浮动</td>
+</tr>
+<tr>
+<td>user-agent</td>
+<td>是否自定义UA，如果不需要自定义填null（字符串形式），否则填写你的UA（<a class="link"   target="_blank" rel="noopener" href="https://wp.xuanran.cc/s/JBTA" >可以点我随便选一个<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>）</td>
+</tr>
+<tr>
+<td>signCheck</td>
+<td>每日签到检查,某些情况下action可能没网络造成打卡失败,启用此选项后,将在每日11点以及23点检查今日的打卡状态,如未打卡则补卡</td>
+</tr>
+<tr>
+<td>country</td>
+<td>国家</td>
+</tr>
+<tr>
+<td>province</td>
+<td>省份</td>
+</tr>
+<tr>
+<td>city</td>
+<td>城市</td>
+</tr>
+<tr>
+<td>area</td>
+<td>区&#x2F;县</td>
+</tr>
+<tr>
+<td>desc</td>
+<td>打卡备注</td>
+</tr>
+<tr>
+<td>type</td>
+<td>android 或 ios</td>
+</tr>
+<tr>
+<td>address</td>
+<td>详细地址，如果你打卡的时候中间带的有·这个符号你也就手动加上，这里填什么，打卡后工学云就会显示你填的内容（工学云默认·这个符号左右都会有一个空格）</td>
+</tr>
+<tr>
+<td>longitude</td>
+<td>打卡位置精度,通过坐标拾取来完成(仅需精确到小数点后6位)，<a class="link"   target="_blank" rel="noopener" href="https://jingweidu.bmcx.com/" >传送门<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></td>
+</tr>
+<tr>
+<td>latitude</td>
+<td>打卡位置纬度,通过坐标拾取来完成(仅需精确到小数点后6位)，<a class="link"   target="_blank" rel="noopener" href="https://jingweidu.bmcx.com/" >传送门<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></td>
+</tr>
+<tr>
+<td>pushKey</td>
+<td>打卡结果微信推送，微信推送使用的是pushPlus，请到官网绑定微信(<a class="link"   target="_blank" rel="noopener" href="https://www.pushplus.plus/" >传送门<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>)，然后在发送消息里面把你的token复制出来粘贴到pushKey这项</td>
+</tr>
+</tbody></table>
+</br>
+
+<p>3.配置Secret</p>
+<p>填写完成后请复制如上配置文件，然后打开仓库的Settings-&gt;Secrets-&gt;Actions-&gt;New repository secret</p>
+<p>Name填USERS</p>
+<p>Secret填改好的配置文件</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/2143b390f8199.png"
+                      alt="3.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/8de9cb85e479b.png"
+                      alt="4.png"
+                ></p>
+<p>4.运行测试<br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/500e789b3dfec.png"
+                      alt="5.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/1366e5e0ced97.png"
+                      alt="6.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/2a2b4b7e01884.png"
+                      alt="7.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/bd1cd3218f77a.png"
+                      alt="8.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/33c6cec2e37ec.png"
+                      alt="9.png"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/a9e80f17d304b.png"
+                      alt="10.png"
+                ><br></br></br></br></br></p>
+<p>至此，自动打卡将会在每天7点和18点左右自动运行打卡。😉</p>
+<p></br></br></br></p>
+<h3 id="使用自己的服务器部署"><a href="#使用自己的服务器部署" class="headerlink" title="使用自己的服务器部署"></a>使用自己的服务器部署</h3><p>推荐指数：⭐⭐</p>
+<p>优点：运行稳定、准时。</p>
+<p>缺点：有一定的上手成本。</p>
+<p>具体教程：</p>
+<p>1、下载本仓库源码到你服务器。</p>
+<p>2、在服务器中安装好Python环境。</p>
+<p>3、运行命令来下载依赖。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install pytz</span><br><span class="line">pip install pycryptodome</span><br></pre></td></tr></table></figure></div>
+
+<p>4、在百度搜索：你的操作系统+ 定时任务，查看如何创建定时任务。</p>
+<p>5、创建一个user.json配置文件在项目目录，并将配置文件放入其中</p>
+<p>6、运行python main.py测试</p>
+<p></br></br></br></p>
+<h2 id="启用保持登录"><a href="#启用保持登录" class="headerlink" title="启用保持登录"></a>启用保持登录</h2><p>启用保持登录指的是打卡程序在启用保持登录开启后不再使用账号密码登录打卡，而是使用Token方式。</p>
+<p>启用保持登录需要会抓包，而且要抓https的包，如果你手机没Root就别想了</p>
+<p>1、下载小黄鸟，抓包软件选择工学云</p>
+<p>2、打开工学云</p>
+<p>3、在抓包软件里找到<a class="link"   target="_blank" rel="noopener" href="https://api.moguding.net/attendence/clock/v1/listSynchro" >https://api.moguding.net/attendence/clock/v1/listSynchro<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a><br>这个请求</p>
+<p>4、找到Token以及userId、planId<br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/520b118fe371a.jpg"
+                      alt="11"
+                ><br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/13/ec400140df3d8.jpg"
+                      alt="12"
+                ></p>
+<p></br></br></p>
+<h2 id="启用每日打卡检查"><a href="#启用每日打卡检查" class="headerlink" title="启用每日打卡检查"></a>启用每日打卡检查</h2><p>因为Github Action某些情况下可能会无法连接工学云服务器造成打卡+推送失败问题，为此推出每日打卡检查，启用后，每日11点（有1次检查）以及23点（也有1次检查）将会对今日打卡情况进行分析，如存在漏签则自动补签。</p>
+<p>如需开启，请在配置文件中的signCheck设置为true<br></br></br></p>
+<h2 id="启用打卡位置浮动"><a href="#启用打卡位置浮动" class="headerlink" title="启用打卡位置浮动"></a>启用打卡位置浮动</h2><p>启用打卡位置浮动后，每次打卡系统会在原有经纬度中删掉最后一位数字，并随机加入一位数字，使每次打卡经纬度不同。<br></br></br></p>
+<h2 id="修改自动打卡时间🎯"><a href="#修改自动打卡时间🎯" class="headerlink" title="修改自动打卡时间🎯"></a>修改自动打卡时间🎯</h2><p>修改自动打卡时间需要了解Cron表达式的使用，且需注意不要将打卡时间设置为11点以及23点，此时间段中会运行每日打卡检查，自动打卡在此时间段内不生效。😴</p>
+</br>
+1.编辑sign.yml文件，找到图中我圈出的部分
+
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/10/5d81dcc0bff46.png"
+                      alt="image-20221021093411661"
+                ></p>
+</br>
+
+<p>2.编辑表达式</p>
+<p>GitHub的cron表达式不支持精准到秒，所以从最左边开始，分别为：</p>
+<p>分钟 小时 日 月份 星期</p>
+<p>而且Github的服务器时间会比我们晚八个小时，所以在你需要打卡的时间-8配置到里面就行了</p>
+</br>
+
+<p>例如说在上午十点打上班卡就是:</p>
+<div class="code-container" data-rel="Yml"><figure class="iseeu highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 02 * * *&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+
+
+<p>晚上九点打下班卡：</p>
+<div class="code-container" data-rel="Yml"><figure class="iseeu highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 13 * * *&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+</br>
+</br>
+
+
+
+
+
+<h2 id="赞助支持"><a href="#赞助支持" class="headerlink" title="赞助支持"></a>赞助支持</h2><p>如果此仓库帮助了你学到了新知识，你可以帮我买杯可乐。</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/20/b8f5ddc944634.png"
+                      alt="赞助支持"
+                ></p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="打卡失败"><a href="#打卡失败" class="headerlink" title="打卡失败"></a>打卡失败</h3><p>如果遇到action运行失败或者打卡失败，99%都是Github无法连接工学云服务器，属于玄学问题，猜测是服务器IP被拉黑，这点没很好的处理办法，只能重试，如打卡十分重要可适当增加每日打卡检查次数。</p>
+<h3 id="增加打卡检查运行次数"><a href="#增加打卡检查运行次数" class="headerlink" title="增加打卡检查运行次数"></a>增加打卡检查运行次数</h3><p>从1.0版本开始，每日打卡检查从每日运行4次调整为每日2次并默认关闭，具体原因请查看更新日志，如需要调整每日打卡检查运行次数，可先学习修改自动打卡这一小节的基础知识后再来。<br>默认情况下的sign.yml时间配置如下：</p>
+<div class="code-container" data-rel="Yml"><figure class="iseeu highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 23 * * *&quot;</span> <span class="comment"># 上班卡</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;15 03 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日11点15运行（存在延时）</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 10 * * *&quot;</span> <span class="comment"># 下班卡</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;15 15 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日23点15运行（存在延时）</span></span><br></pre></td></tr></table></figure></div>
+<p><strong>打卡检查仅限在每日11点以及23点运行，其他时间运行会造成多打卡情况出现</strong>，所以如果你需要增加自动打卡的次数就复制第二行或第四行，然后修改具体的时间即可，但请注意分钟必须限制在0-25之间（因action运行20分钟左右的延时，防止action启动后已过11&#x2F;23点），例如说我想要增加两次打卡检查，则可这样写：</p>
+<div class="code-container" data-rel="Yml"><figure class="iseeu highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 23 * * *&quot;</span> <span class="comment"># 上班卡</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;15 03 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日11点15运行（存在延时）</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;05 03 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日11点5运行（存在延时）</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;00 10 * * *&quot;</span> <span class="comment"># 下班卡</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;15 15 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日23点15运行（存在延时）</span></span><br><span class="line"><span class="bullet">-</span> <span class="attr">cron:</span> <span class="string">&quot;05 15 * * *&quot;</span> <span class="comment"># 每日签到检查，如不需要可删除这行，其含义为每日23点5运行（存在延时）</span></span><br></pre></td></tr></table></figure></div>
+
+<h3 id="上班及下班卡判断逻辑"><a href="#上班及下班卡判断逻辑" class="headerlink" title="上班及下班卡判断逻辑"></a>上班及下班卡判断逻辑</h3><p>每日12点以前运行全部为上班，12点及以后默认为下班卡。<br></br></p>
+<h3 id="暂停自动打卡"><a href="#暂停自动打卡" class="headerlink" title="暂停自动打卡"></a>暂停自动打卡</h3><p>在Actions-Sign-右边三个点disable workflow<br></br></p>
+<h3 id="修改配置文件"><a href="#修改配置文件" class="headerlink" title="修改配置文件"></a>修改配置文件</h3><p>Settings-Secrets-Actions-下面Repository secrets有个USERS，点击小箭头编辑，里面没内容是正常的，配置文件一旦保存将无法再被看到。<br></br></p>
+<h3 id="保持最新代码"><a href="#保持最新代码" class="headerlink" title="保持最新代码"></a>保持最新代码</h3><p>随着工学云的更新，自动打卡可能会在某个版本后失效，开发者会及时更新代码，但你Fork的代码并无法保证与主分支（我的代码）实时同步，此时需要手动同步代码，需要注意的是Github不会有任何通知告诉你代码过时或有新版发布，为此，你可以扫描下方二维码关注我的公众号，当有重要更新或调整时会在公众号发文提醒。</p>
+<p>手动同步代码方法：<br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/11/30/1dad103cbcd0a.png"
+                      alt="微信截图_20221130142844.png"
+                ></p>
+<p>公众号：<br><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="https://tc.xuanran.cc/2022/12/02/d1b00d4d20886.jpg"
+                      alt="e87a1043ea8f4fada3bb99ba8e35767.jpg"
+                ></p>
+<p></br></br><br>开发&amp;维护不易，如果此仓库对你的学习有帮助，你可以给我买瓶可乐来支持我维护下去（<a href="#%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81">点我支持</a>），Thanks.</p>
+<p>😀😀😀😀😀</p>
+
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> 工学云自动打卡</li>
+        <li><strong>作者:</strong> XuanRan</li>
+        <li><strong>创建于
+                :</strong> 2022-11-20 01:20:00</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2025-11-07 19:23:24
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://blog.xuanran.cc/2022/11/19/工学云自动打卡/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/2022/11/30/%E5%AE%9E%E4%B9%A0%E5%A4%87%E6%A1%88%E8%87%AA%E5%8A%A8%E6%89%93%E5%8D%A1/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">实习备案自动打卡</span>
+						<span class="post-nav-item">上一篇</span>
+					</span>
+				</a>
+			</div>
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2021/12/03/Java%E5%BF%AB%E9%80%9FIO/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">Java快速IO实现</span>
+						<span class="post-nav-item">下一篇</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">工学云自动打卡</div>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link"><span class="nav-text">
+Auto-GongXueYun
+</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80"><span class="nav-text">前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E5%BD%95"><span class="nav-text">目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E9%97%A8%E6%A7%9B"><span class="nav-text">使用门槛</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"><span class="nav-text">使用方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Github-Actions"><span class="nav-text">Github Actions</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%83%A8%E7%BD%B2"><span class="nav-text">使用自己的服务器部署</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%AF%E7%94%A8%E4%BF%9D%E6%8C%81%E7%99%BB%E5%BD%95"><span class="nav-text">启用保持登录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%AF%E7%94%A8%E6%AF%8F%E6%97%A5%E6%89%93%E5%8D%A1%E6%A3%80%E6%9F%A5"><span class="nav-text">启用每日打卡检查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%AF%E7%94%A8%E6%89%93%E5%8D%A1%E4%BD%8D%E7%BD%AE%E6%B5%AE%E5%8A%A8"><span class="nav-text">启用打卡位置浮动</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E8%87%AA%E5%8A%A8%E6%89%93%E5%8D%A1%E6%97%B6%E9%97%B4%F0%9F%8E%AF"><span class="nav-text">修改自动打卡时间🎯</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81"><span class="nav-text">赞助支持</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-text">常见问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%93%E5%8D%A1%E5%A4%B1%E8%B4%A5"><span class="nav-text">打卡失败</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E5%8A%A0%E6%89%93%E5%8D%A1%E6%A3%80%E6%9F%A5%E8%BF%90%E8%A1%8C%E6%AC%A1%E6%95%B0"><span class="nav-text">增加打卡检查运行次数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E7%8F%AD%E5%8F%8A%E4%B8%8B%E7%8F%AD%E5%8D%A1%E5%88%A4%E6%96%AD%E9%80%BB%E8%BE%91"><span class="nav-text">上班及下班卡判断逻辑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9A%82%E5%81%9C%E8%87%AA%E5%8A%A8%E6%89%93%E5%8D%A1"><span class="nav-text">暂停自动打卡</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-text">修改配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%9D%E6%8C%81%E6%9C%80%E6%96%B0%E4%BB%A3%E7%A0%81"><span class="nav-text">保持最新代码</span></a></li></ol></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2018</span>
+              -
+            
+            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">XuanRan</a>
+            
+        </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+        
+            <div>
+                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/runtime.js"></script>
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
+
+
+
+    
+<script src="/js/build/libs/pangu.min.js"></script>
+
+<script src="/js/build/plugins/pangu.js"></script>
+
+
+
+
+    
+<script src="/js/build/layouts/bookmarkNav.js" type="module"></script>
+
+
+	
+</body>
+
+</html>
